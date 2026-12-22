@@ -22,8 +22,6 @@ This project classifies Amharic social-media text as **positive**, **neutral** o
 | `models/` | Trained TF-IDF model and fine-tuned BERT model |
 | `results/` | `metrics.json` and figures |
 
-The report and presentation slides are submitted separately.
-
 ## Setup and reproduction
 
 **Google Colab (recommended)**
@@ -68,7 +66,6 @@ Run `finalize_labels.py` after the spreadsheet has been annotated.
 - **Collection method:**
   - `scripts/collect_youtube_comments.py` uses `yt-dlp` to search YouTube with 16 Amharic queries about Ethiopian products and services (telebirr, Ethio Telecom, Safaricom, Ethiopian Airlines, M-Pesa, Commercial Bank of Ethiopia, Awash Bank, Ride, fuel prices, cost of living, phone and car prices, Ethiopian coffee, local products).
   - It keeps public comments with at least 50% Ethiopic characters and 3–60 words.
-- **Collection date:** 22 December 2026.
 - **Volume:** 771 unique comments from 57 videos (`data/youtube/comments_collected.csv`).
 - **Annotation:**
   - 650 randomly sampled comments were annotated by the author, a native Amharic speaker, following the guidelines in `data/youtube/annotation.xlsx`.
