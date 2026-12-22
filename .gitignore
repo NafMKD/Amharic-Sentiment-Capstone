@@ -4,5 +4,3 @@ checkpoints/
 outputs.zip
 *.zip
 data/youtube/comments_raw.csv
-report/
-slides/
