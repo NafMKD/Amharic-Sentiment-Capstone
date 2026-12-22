@@ -1,0 +1,13 @@
+pandas
+numpy
+scikit-learn
+imbalanced-learn
+matplotlib
+openpyxl
+joblib
+torch
+transformers
+accelerate
+gradio
+yt-dlp
+jupyter

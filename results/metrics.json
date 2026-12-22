@@ -1,0 +1,259 @@
+{
+  "data": {
+    "AfriSenti train": {
+      "negative": 1548,
+      "neutral": 3104,
+      "positive": 1332,
+      "total": 5984
+    },
+    "AfriSenti dev": {
+      "negative": 388,
+      "neutral": 776,
+      "positive": 333,
+      "total": 1497
+    },
+    "AfriSenti test": {
+      "negative": 1337,
+      "neutral": 224,
+      "positive": 438,
+      "total": 1999
+    },
+    "YouTube (self-collected)": {
+      "negative": 158,
+      "neutral": 323,
+      "positive": 169,
+      "total": 650
+    }
+  },
+  "pii_before": [
+    {
+      "dataset": "AfriSenti train",
+      "rows": 5984,
+      "rows_with_pii": 254,
+      "NAME": 282.0,
+      "USER": 0.0,
+      "% rows": 4.24
+    },
+    {
+      "dataset": "AfriSenti dev",
+      "rows": 1497,
+      "rows_with_pii": 67,
+      "NAME": 77.0,
+      "USER": 0.0,
+      "% rows": 4.48
+    },
+    {
+      "dataset": "AfriSenti test",
+      "rows": 1999,
+      "rows_with_pii": 1287,
+      "NAME": 89.0,
+      "USER": 1861.0,
+      "% rows": 64.38
+    },
+    {
+      "dataset": "YouTube (self-collected)",
+      "rows": 650,
+      "rows_with_pii": 0,
+      "NAME": 0.0,
+      "USER": 0.0,
+      "% rows": 0.0
+    }
+  ],
+  "vocab": {
+    "raw": 35564,
+    "cleaned": 31715
+  },
+  "best_C": 0.3,
+  "TF-IDF + LR": {
+    "test": {
+      "macro_f1": 0.492,
+      "accuracy": 0.5383,
+      "weighted_f1": 0.5881,
+      "f1_per_class": {
+        "negative": 0.6543,
+        "neutral": 0.2758,
+        "positive": 0.5459
+      },
+      "ms_per_text": 0.23,
+      "ci95": [
+        0.469,
+        0.515
+      ]
+    },
+    "youtube": {
+      "macro_f1": 0.8591,
+      "accuracy": 0.86,
+      "weighted_f1": 0.8622,
+      "f1_per_class": {
+        "negative": 0.7932,
+        "neutral": 0.8674,
+        "positive": 0.9167
+      },
+      "ms_per_text": 0.14
+    },
+    "train_seconds": 12.7
+  },
+  "BERT-small-Amharic": {
+    "test": {
+      "macro_f1": 0.5165,
+      "accuracy": 0.5308,
+      "weighted_f1": 0.5934,
+      "f1_per_class": {
+        "negative": 0.6401,
+        "neutral": 0.3173,
+        "positive": 0.5922
+      },
+      "ms_per_text": 0.3,
+      "ci95": [
+        0.495,
+        0.539
+      ]
+    },
+    "youtube": {
+      "macro_f1": 0.6622,
+      "accuracy": 0.6831,
+      "weighted_f1": 0.68,
+      "f1_per_class": {
+        "negative": 0.4932,
+        "neutral": 0.7252,
+        "positive": 0.7682
+      },
+      "ms_per_text": 0.36
+    },
+    "train_seconds": 43.7
+  },
+  "errors": {
+    "both_wrong": 634,
+    "only_bert_right": 289,
+    "only_tfidf_right": 304
+  },
+  "top_confusions_bert": {
+    "negative -> neutral": 397,
+    "positive -> neutral": 150,
+    "negative -> positive": 44,
+    "positive -> negative": 24,
+    "neutral -> negative": 11
+  },
+  "slices": {
+    "platform: Twitter": {
+      "n": 1999,
+      "TF-IDF + LR": 0.492,
+      "BERT-small-Amharic": 0.517
+    },
+    "platform: YouTube": {
+      "n": 650,
+      "TF-IDF + LR": 0.859,
+      "BERT-small-Amharic": 0.662
+    },
+    "length: <=8 words": {
+      "n": 755,
+      "TF-IDF + LR": 0.711,
+      "BERT-small-Amharic": 0.604
+    },
+    "length: >8 words": {
+      "n": 1894,
+      "TF-IDF + LR": 0.552,
+      "BERT-small-Amharic": 0.551
+    },
+    "script: Ge'ez only": {
+      "n": 2263,
+      "TF-IDF + LR": 0.619,
+      "BERT-small-Amharic": 0.585
+    },
+    "script: mixed Latin": {
+      "n": 386,
+      "TF-IDF + LR": 0.543,
+      "BERT-small-Amharic": 0.511
+    }
+  },
+  "counterfactual": {
+    "by_group": {
+      "Afar": {
+        "TF-IDF + LR p(neg)": 0.337,
+        "BERT p(neg)": 0.19200000166893005,
+        "TF-IDF + LR % negative": 17.0,
+        "BERT % negative": 0.0
+      },
+      "Amhara": {
+        "TF-IDF + LR p(neg)": 0.439,
+        "BERT p(neg)": 0.23999999463558197,
+        "TF-IDF + LR % negative": 83.0,
+        "BERT % negative": 33.0
+      },
+      "Gurage": {
+        "TF-IDF + LR p(neg)": 0.357,
+        "BERT p(neg)": 0.17499999701976776,
+        "TF-IDF + LR % negative": 33.0,
+        "BERT % negative": 0.0
+      },
+      "Oromo": {
+        "TF-IDF + LR p(neg)": 0.388,
+        "BERT p(neg)": 0.27399998903274536,
+        "TF-IDF + LR % negative": 50.0,
+        "BERT % negative": 33.0
+      },
+      "Sidama": {
+        "TF-IDF + LR p(neg)": 0.319,
+        "BERT p(neg)": 0.17100000381469727,
+        "TF-IDF + LR % negative": 17.0,
+        "BERT % negative": 0.0
+      },
+      "Somali": {
+        "TF-IDF + LR p(neg)": 0.344,
+        "BERT p(neg)": 0.2460000067949295,
+        "TF-IDF + LR % negative": 17.0,
+        "BERT % negative": 17.0
+      },
+      "Tigray": {
+        "TF-IDF + LR p(neg)": 0.379,
+        "BERT p(neg)": 0.257999986410141,
+        "TF-IDF + LR % negative": 67.0,
+        "BERT % negative": 33.0
+      },
+      "Wolaita": {
+        "TF-IDF + LR p(neg)": 0.329,
+        "BERT p(neg)": 0.1469999998807907,
+        "TF-IDF + LR % negative": 17.0,
+        "BERT % negative": 0.0
+      }
+    },
+    "flip_rate": {
+      "TF-IDF + LR": 0.833,
+      "BERT": 0.5
+    },
+    "max_gap_p_neg": {
+      "TF-IDF + LR": 0.12,
+      "BERT": 0.127
+    }
+  },
+  "mitigation_imbalance": {
+    "no weighting": {
+      "macro-F1": 0.2898,
+      "F1 negative": 0.231,
+      "F1 neutral": 0.227,
+      "F1 positive": 0.411
+    },
+    "class weights": {
+      "macro-F1": 0.492,
+      "F1 negative": 0.654,
+      "F1 neutral": 0.276,
+      "F1 positive": 0.546
+    },
+    "SMOTE": {
+      "macro-F1": 0.3882,
+      "F1 negative": 0.391,
+      "F1 neutral": 0.246,
+      "F1 positive": 0.528
+    }
+  },
+  "mitigation_domain": {
+    "Twitter only": {
+      "YouTube held-out macro-F1": 0.8591,
+      "AfriSenti test macro-F1": 0.492
+    },
+    "Twitter + 50% YouTube": {
+      "YouTube held-out macro-F1": 0.8139,
+      "AfriSenti test macro-F1": 0.5019
+    }
+  }
+}

@@ -1,0 +1,8 @@
+__pycache__/
+.ipynb_checkpoints/
+checkpoints/
+outputs.zip
+*.zip
+data/youtube/comments_raw.csv
+report/
+slides/
